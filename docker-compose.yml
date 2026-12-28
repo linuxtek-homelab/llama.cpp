@@ -17,7 +17,7 @@ services:
       --port 8080
       --host 0.0.0.0      
       --device ROCm0,ROCm1 
-      --main-gpu 1
+      --main-gpu 0
       --tensor-split 30,18
       --split-mode layer  
       --cache-type-k q8_0
@@ -25,9 +25,11 @@ services:
       --fit off
       --n-gpu-layers 999
       --flash-attn on
-      --parallel 2
-      --ctx-size 0      
-      --model /models/Qwen_Qwen3-Coder-Next-Q4_0.gguf
+      --parallel 1 
+      --ctx-size 16384
+      --batch-size 512
+      --ubatch-size 256      
+      --model /models/models--unsloth--Qwen4-35B-A3B-GGUF/snapshots/3260a77d6f04ad2a5b227b1915b6a1d148140fad/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf
     volumes:
       - ${HOME}/.cache/huggingface/hub/:/models:rw
     tmpfs:
